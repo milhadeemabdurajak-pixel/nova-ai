@@ -1,58 +1,54 @@
-# NOVA Architecture
+# EcoLoop Architecture
 
-## Overview
+## Purpose
 
-NOVA is organized around four boundaries:
+EcoLoop is intended to support community biodiversity documentation and habitat restoration tracking. The architecture should stay modular so that educational content, observation records, and project tracking can evolve independently.
 
-1. **Agent:** coordinates a user message, model call, and memory context.
-2. **Provider:** adapts a model API to a small common interface.
-3. **Memory:** stores explicit user-approved notes locally.
-4. **Tools (planned):** expose capabilities through declared schemas and permission checks.
+**Current status:** The repository is being redirected from an unrelated AI prototype. The environmental application described here is a target design, not an already working platform.
 
-The boundaries are intentionally small so that one part can be replaced without rewriting the whole application.
+## Planned components
 
-## Request flow
+1. **Observation records** — structured reports about plants, animals, fungi, and other ecological observations.
+2. **Species knowledge** — educational species information with sources, regional context, and identification confidence.
+3. **Restoration projects** — goals, activities, monitoring records, and progress summaries.
+4. **Community workspace** — groups, roles, consent, and project participation.
+5. **Data export and integrations** — documented formats and carefully reviewed connections to public biodiversity datasets.
 
-1. The CLI receives a message.
-2. The agent loads a small set of saved notes.
-3. The provider receives the system prompt, memory context, and user message.
-4. The provider returns text.
-5. The CLI displays the answer.
+## Core data concepts
 
-The current version does not autonomously call tools. This is deliberate: tool execution will be introduced only after the permission and validation interfaces are in place.
+### Observation
+- Observation identifier
+- Observed date
+- Taxon name or unknown classification
+- Common name and scientific name, when known
+- Identification status: unknown, tentative, or verified
+- Generalized location
+- Observer notes and optional media reference
+- Source and review history
 
-## Provider contract
+### Restoration project
+- Project identifier and title
+- Responsible group and contact method
+- Site description with location precision appropriate to the context
+- Target habitat and locally appropriate goals
+- Activities and dates
+- Monitoring records and outcome notes
 
-A provider implements:
+## Data quality
 
-```python
-class ModelProvider:
-    def chat(self, messages: list[dict[str, str]]) -> str:
-        ...
-```
+An observation is evidence reported by a person; it is not automatically a scientific confirmation. Keep the original report, preserve corrections, record who reviewed an identification, and show uncertainty clearly.
 
-The first implementation uses Ollama's local `/api/chat` endpoint.
+Restoration reporting should distinguish activities (for example, seedlings planted) from outcomes (for example, survival, regeneration, or habitat condition). Avoid claiming ecological recovery from activity counts alone.
 
-## Memory
+## Privacy and ecological safeguards
 
-The starter memory store is a JSON list at `~/.nova/memory.json`. Each item has an ID, text, and creation timestamp. It is intentionally simple and inspectable.
+- Generalize or withhold locations for threatened, rare, or disturbance-sensitive species.
+- Obtain consent before collecting personal information or images of people.
+- Do not expose private land or community-managed site details without permission.
+- Use role-based access for sensitive project records.
+- Follow local guidance before recommending planting, collecting, or moving organisms.
+- Prefer locally native species and expert-reviewed restoration advice.
 
-Memory is not a transcript archive. Add only notes that are useful and appropriate to retain. Users can remove notes with the `forget` command or delete the local file.
+## Suggested implementation order
 
-## Future tool boundary
-
-A future tool should declare:
-- a stable name and description
-- an input schema
-- whether it reads or changes external state
-- the permissions it needs
-- validation and timeout behavior
-
-Tools that modify files, publish content, send messages, or affect external services should require explicit approval. Model-generated arguments must be validated as untrusted input.
-
-## Privacy
-
-- Memory remains local by default.
-- The model endpoint is configurable.
-- A local model is recommended for the initial setup.
-- Never commit local memory, credentials, tokens, or private configuration.
+Start with a small, well-tested observation schema and CSV export. Add restoration project tracking only after the data and consent model is clear. A map, species identification automation, or public API should come later, with safeguards designed first.
