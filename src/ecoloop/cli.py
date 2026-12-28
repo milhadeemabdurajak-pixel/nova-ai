@@ -35,7 +35,7 @@ def main() -> None:
         except ValueError as exc:
             parser.error(str(exc))
         with args.output.open("a", encoding="utf-8") as file:
-            file.write(json.dumps(record.to_dict(), ensure_ascii=False) + "\\n")
+            file.write(json.dumps(record.to_dict(), ensure_ascii=False) + "\n")
         print(f"Saved observation {record.observation_id} to {args.output}")
 
 
