@@ -3,16 +3,16 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "nova-ai"
+name = "ecoloop"
 version = "0.1.0"
-description = "A modular, local-first AI agent foundation."
+description = "Open tools for biodiversity observations and habitat restoration projects."
 readme = "README.md"
 requires-python = ">=3.10"
-authors = [{ name = "NOVA contributors" }]
+authors = [{ name = "EcoLoop contributors" }]
 dependencies = []
 
 [project.scripts]
-nova = "nova.cli:main"
+ecoloop = "ecoloop.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
