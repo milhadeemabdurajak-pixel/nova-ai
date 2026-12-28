@@ -1,125 +1,49 @@
-# NOVA AI
+# EcoLoop
 
-**An independent, modular AI agent system focused on memory, tools, model integration, and autonomous development.**
+**An open-source project for understanding, restoring, and protecting real-world ecosystems.**
 
-NOVA is an open-source project to build an AI system that you can understand, extend, and run yourself. The goal is not just another chatbot UI: NOVA is designed around a small agent core, replaceable model providers, persistent memory, and permission-aware tools.
+EcoLoop is being built to help people and communities document biodiversity, learn about native species, and organize habitat restoration work. The project starts with a focus on practical, community-led environmental work, including ecosystems in the Philippines.
 
-> **Status:** Early development. This repository is a working foundation, not a finished autonomous assistant. Tool execution is intentionally conservative: the starter version does not run arbitrary shell commands or modify files on its own.
+> **Status:** Early-stage project. The ideas and roadmap below describe the direction; features are not presented as complete until they are implemented and tested.
 
-## Project goals
+## Why EcoLoop?
 
-- **Independent architecture:** NOVA owns its agent loop, memory format, and tool interfaces.
-- **Model flexibility:** begin with a local Ollama model; add other providers through adapters.
-- **Useful memory:** save and retrieve explicit notes locally in a transparent JSON file.
-- **Extensible tools:** add capabilities behind clear schemas and approval boundaries.
-- **Reproducible development:** tests, documentation, and small modules instead of one giant script.
-- **Accessible ecosystem:** keep the core lightweight and make contributions understandable.
+Healthy ecosystems depend on connected living things: native plants, trees, insects, birds, fungi, soil, water, and people. EcoLoop aims to make useful environmental knowledge easier to collect and act on.
 
-## Current foundation
+## Project areas
 
-- Python package and command-line entry point
-- Local Ollama chat adapter
-- JSON-based local memory store
-- Minimal agent orchestration loop
-- Configuration through environment variables
-- Unit tests for memory behavior
+- **Biodiversity records:** Document observations of plants, trees, insects, birds, and other wildlife.
+- **Native plant learning:** Build educational resources about native species and their ecological roles.
+- **Habitat restoration:** Help groups plan and track restoration activities such as native planting and habitat care.
+- **Community projects:** Give schools, volunteers, and local organizations a shared way to organize environmental work.
+- **Open environmental data:** Support reusable, well-documented datasets while protecting sensitive species locations and personal information.
 
-## Quick start
+## Initial direction
 
-### 1. Requirements
+The first version should be useful without expensive equipment or specialist knowledge. A practical starting point is a simple observation and project-tracking system that can work with information gathered by students and community volunteers.
 
-- Python 3.10 or newer
-- [Ollama](https://ollama.com/) running locally
-- A model downloaded in Ollama, for example `qwen2.5:3b`
+Potential first features:
+1. Create a biodiversity observation with a date, general location, notes, and optional photo.
+2. Record a plant or wildlife identification as confirmed, tentative, or unknown.
+3. Create a restoration project with goals, activities, and progress updates.
+4. Export observations and project records in common formats.
 
-### 2. Install
+## Responsible data principles
 
-```bash
-python -m venv .venv
-```
-
-Windows PowerShell:
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-macOS / Linux:
-```bash
-source .venv/bin/activate
-```
-
-Then:
-```bash
-python -m pip install -e .
-```
-
-### 3. Run
-
-Make sure Ollama is running, then:
-```bash
-ollama pull qwen2.5:3b
-nova
-```
-
-You can override the model or endpoint:
-```powershell
-$env:NOVA_MODEL="qwen2.5:3b"
-$env:NOVA_OLLAMA_URL="http://localhost:11434"
-nova
-```
-
-Or run the package without installing the command:
-```bash
-python -m nova
-```
-
-## Configuration
-
-| Variable | Default | Purpose |
-|---|---|---|
-| `NOVA_MODEL` | `qwen2.5:3b` | Ollama model name |
-| `NOVA_OLLAMA_URL` | `http://localhost:11434` | Local Ollama server |
-| `NOVA_MEMORY_PATH` | `~/.nova/memory.json` | Local memory file |
-
-NOVA stores memory on your device. Do not put passwords, API keys, private credentials, or sensitive personal information in memory.
-
-## Architecture
-
-```text
-User
- |
- v
-CLI / future interfaces
- |
- v
-Agent Orchestrator ----> Model Provider (Ollama today)
- |
- +---------------------> Memory Store (local JSON)
- |
- +---------------------> Tool Registry (future, permission-gated)
-```
-
-See [docs/architecture.md](docs/architecture.md) for design details and [ROADMAP.md](ROADMAP.md) for planned work.
+- Do not publish exact locations of threatened or easily disturbed species.
+- Get permission before recording people, private property, or community-managed areas.
+- Treat community observations as reports, not automatically verified scientific facts.
+- Keep identification confidence visible and encourage expert review.
+- Do not introduce, collect, or plant species without checking local ecological guidance and landowner/community approval. Native species and locally appropriate restoration matter.
 
 ## Contributing
 
-Contributions are welcome. Start with a focused issue or a small pull request. Please include tests for behavior changes and update documentation when public interfaces change.
+EcoLoop is open to contributions in software, documentation, species education, accessibility, and responsible data practices. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Good first contribution areas:
-- provider adapters
-- memory search and organization
-- safer tool permission interfaces
-- test coverage
-- documentation and setup improvements
+## Roadmap
 
-## Safety and privacy principles
-
-- Local-first defaults where practical.
-- No hidden collection or transmission of memory.
-- No arbitrary command execution in the starter agent.
-- Tools should declare what they do and request approval before consequential actions.
-- Model output is untrusted input; validate it before passing it to tools.
+See [ROADMAP.md](ROADMAP.md) for planned stages and [docs/ecosystem.md](docs/ecosystem.md) for the project model.
 
 ## License
 
-No license has been selected yet. Until a license is added, standard copyright applies and reuse permissions are not automatically granted.
+No license has been selected yet. Until one is added, standard copyright applies and reuse permissions are not automatically granted.
